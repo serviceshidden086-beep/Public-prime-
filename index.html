@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PUBLIC PRIME</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#06170f;color:#fff;font-family:Arial,sans-serif}
+header{background:#0d281b;padding:16px;text-align:center;position:sticky;top:0;z-index:5}
+#logo{width:58px;height:58px;border-radius:18px;background:#16c76a;color:#06170f;font-size:25px;font-weight:bold;border:0;cursor:pointer}
+header h2{margin:8px 0 3px}
+header small{color:#b8ff68}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#0a2117}
+nav button{white-space:nowrap}
+button{border:0;border-radius:9px;padding:11px 14px;background:#16c76a;color:#04150c;font-weight:bold;cursor:pointer}
+button.secondary{background:#17432e;color:white}
+button.danger{background:#b83232;color:white}
+input,textarea,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #28543d;border-radius:9px;background:#0b2419;color:white;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+label{color:#b8ff68;font-size:13px}
+main{max-width:850px;margin:auto;padding:14px}
+.card{background:#0d281b;border:1px solid #1d4931;border-radius:14px;padding:15px;margin:12px 0}
+h3{color:#b8ff68;margin-top:5px}
+.hidden{display:none!important}
+.muted{color:#a9c4b3;font-size:13px}
+.item{padding:12px;background:#123b26;border-radius:10px;margin:8px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1}
+#message{padding:10px;color:#b8ff68}
+</style>
+</head>
+<body>
+
+<header>
+  <button id="logo" onclick="logoTap()">PP</button>
+  <h2>PUBLIC PRIME</h2>
+  <small>Learn • Quiz • Chat • Grow</small>
+</header>
+
+<nav id="nav" class="hidden">
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('subjects')">Subjects</button>
+  <button onclick="showPage('ask')">Ask Question</button>
+  <button onclick="showPage('quiz')">Quiz</button>
+  <button onclick="showPage('profile')">Profile</button>
+  <button class="secondary" onclick="logout()">Logout</button>
+</nav>
+
+<main>
+<div id="message"></div>
+
+<section id="authPage">
+  <div class="card">
+    <h3>Welcome to PUBLIC PRIME</h3>
+    <div class="muted">Create your account or login.</div>
+    <label>Username</label>
+    <input id="username" placeholder="Enter username">
+    <label>Password</label>
+    <input id="password" type="password" placeholder="At least 6 characters">
+    <div class="row">
+      <button onclick="registerUser()">Create Account</button>
+      <button class="secondary" onclick="loginUser()">Login</button>
+    </div>
+  </div>
+</section>
+
+<section id="homePage" class="hidden">
+  <div class="card">
+    <h2>Welcome to PUBLIC PRIME</h2>
+    <p>Learn • Practice • Improve</p>
+    <p class="muted">Class 10 • Bihar Board</p>
+    <button onclick="showPage('subjects')">Explore Subjects</button>
+  </div>
+  <div class="card">
+    <h3>Your Learning Progress</h3>
+    <p>Points: <b id="homePoints">0</b></p>
+    <p>Tests Completed: <b id="homeTests">0</b></p>
+  </div>
+</section>
+
+<section id="subjectsPage" class="hidden">
+  <div class="card">
+    <h3>All Subjects</h3>
+    <div id="subjectList">Loading subjects...</div>
+  </div>
+  <div class="card">
+    <h3>Chapters</h3>
+    <div id="chapterList">Select a subject.</div>
+  </div>
+  <div class="card">
+    <h3>Questions & Answers</h3>
+    <div id="questionList">Select a chapter.</div>
+  </div>
+</section>
+
+<section id="askPage" class="hidden">
+  <div class="card">
+    <h3>Ask a Question</h3>
+    <p class="muted">Search the saved question bank. This feature does not generate new AI answers.</p>
+    <textarea id="searchText" placeholder="Type your question in Hindi, English or Urdu"></textarea>
+    <button onclick="searchQuestion()">Search Answer</button>
+    <div id="searchResult"></div>
+  </div>
+</section>
+
+<section id="quizPage" class="hidden">
+  <div class="card">
+    <h3>Practice Quiz</h3>
+    <button onclick="startQuiz()">Start Quiz</button>
+    <div id="quizArea"></div>
+  </div>
+</section>
+
+<section id="profilePage" class="hidden">
+  <div class="card">
+    <h3>My Profile</h3>
+    <p>Username: <b id="profileName"></b></p>
+    <p>Points: <b id="profilePoints">0</b></p>
+    <p>Tests Completed: <b id="profileTests">0</b></p>
+  </div>
+</section>
+
+<section id="adminPage" class="hidden">
+  <div class="card">
+    <h2>Admin Dashboard</h2>
+    <p class="muted">Only your authorized Admin account can save or change shared content.</p>
+
+    <h3>Add Subject</h3>
+    <input id="newSubject" placeholder="Subject name (e.g. Mathematics)">
+    <button onclick="addSubject()">Save Subject</button>
+
+    <hr>
+    <h3>Add Chapter</h3>
+    <select id="chapterSubject"></select>
+    <input id="newChapter" placeholder="Chapter name">
+    <button onclick="addChapter()">Save Chapter</button>
+
+    <hr>
+    <h3>Add Question & Answer</h3>
+    <label>Subject</label>
+    <select id="questionSubject"></select>
+    <label>Chapter</label>
+    <select id="questionChapter"></select>
+
+    <label>Question in Hindi</label>
+    <textarea id="qHindi" placeholder="हिंदी में प्रश्न"></textarea>
+    <label>Answer in Hindi</label>
+    <textarea id="aHindi" placeholder="हिंदी में उत्तर"></textarea>
+
+    <label>Question in English</label>
+    <textarea id="qEnglish" placeholder="Question in English"></textarea>
+    <label>Answer in English</label>
+    <textarea id="aEnglish" placeholder="Answer in English"></textarea>
+
+    <label>Question in Urdu</label>
+    <textarea id="qUrdu" placeholder="اردو میں سوال"></textarea>
+    <label>Answer in Urdu</label>
+    <textarea id="aUrdu" placeholder="اردو میں جواب"></textarea>
+
+    <label>Question Type</label>
+    <select id="qType" onchange="toggleOptions()">
+      <option value="subjective">Subjective</option>
+      <option value="objective">Objective (MCQ)</option>
+    </select>
+
+    <div id="optionsBox" class="hidden">
+      <label>Option A</label><input id="optA">
+      <label>Option B</label><input id="optB">
+      <label>Option C</label><input id="optC">
+      <label>Option D</label><input id="optD">
+      <label>Correct Option</label>
+      <select id="correctOption">
+        <option value="A">A</option><option value="B">B</option>
+        <option value="C">C</option><option value="D">D</option>
+      </select>
+    </div>
+    <button onclick="saveQuestion()">Save Question</button>
+
+    <hr>
+    <h3>Manage Saved Questions</h3>
+    <div id="adminQuestionList">Loading...</div>
+
+    <hr>
+    <h3>Change App Logo</h3>
+    <input id="logoFile" type="file" accept="image/*">
+    <button onclick="saveLogo()">Save Logo</button>
+  </div>
+</section>
+
+</main>
+
+<!-- PIN WINDOW -->
+<div id="pinBox" class="hidden" style="position:fixed;inset:0;background:#000d;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px">
+  <div class="card" style="width:100%;max-width:350px">
+    <h3>Admin Verification</h3>
+    <p>Enter Admin PIN</p>
+    <input id="adminPin" type="password" inputmode="numeric" placeholder="Enter PIN">
+    <div class="row">
+      <button onclick="verifyPin()">Continue</button>
+      <button class="secondary" onclick="closePin()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+  getFirestore, doc, setDoc, getDoc, addDoc, collection,
+  getDocs, deleteDoc, updateDoc, increment, query, where
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* 1. अपनी Firebase जानकारी यहाँ भरें */
+const firebaseConfig = {
+  apiKey: "YOUR_FIREBASE_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.firebasestorage.app",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+/* 2. Admin PIN */
+const ADMIN_PIN = "482916";
+
+/* 3. अपने Admin खाते का UID यहाँ डालें */
+const ADMIN_UID = "PASTE_YOUR_ADMIN_UID_HERE";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let userData = {};
+let subjects = [];
+let chapters = [];
+let questions = [];
+let selectedSubject = "";
+let selectedChapter = "";
+let quizQuestions = [];
+let quizIndex = 0;
+
+const $ = id => document.getElementById(id);
+const msg = text => $("message").textContent = text;
+const norm = s => s.trim().toLowerCase().replace(/[^a-z0-9_]/g,"");
+const userEmail = name => norm(name) + "@publicprime.app";
+
+window.logoTap = () => {
+  window.tapCount = (window.tapCount || 0) + 1;
+  clearTimeout(window.tapTimer);
+  window.tapTimer = setTimeout(() => window.tapCount = 0, 900);
+  if(window.tapCount >= 3){
+    window.tapCount = 0;
+    $("adminPin").value = "";
+    $("pinBox").classList.remove("hidden");
+  }
+};
+
+window.closePin = () => $("pinBox").classList.add("hidden");
+
+window.verifyPin = () => {
+  if($("adminPin").value !== ADMIN_PIN){
+    msg("Incorrect PIN.");
+    return;
+  }
+  if(!currentUser){
+    msg("Please login first.");
+    closePin();
+    return;
+  }
+  if(currentUser.uid !== ADMIN_UID){
+    msg("This account is not authorized as Admin.");
+    closePin();
+    return;
+  }
+  closePin();
+  showPage("admin");
+  loadAdminQuestions();
+  msg("Admin Dashboard opened.");
+};
+
+window.showPage = page => {
+  ["auth","home","subjects","ask","quiz","profile","admin"].forEach(p =>
+    $(p+"Page").classList.add("hidden")
+  );
+  $(page+"Page").classList.remove("hidden");
+};
+
+window.registerUser = async () => {
+  try {
+    const name = $("username").value.trim();
+    const pass = $("password").value;
+    if(!/^[a-zA-Z0-9_]{3,20}$/.test(name)) return msg("Username: 3-20 letters, numbers or underscore.");
+    if(pass.length < 6) return msg("Password must be at least 6 characters.");
+    const result = await createUserWithEmailAndPassword(auth,userEmail(name),pass);
+    await setDoc(doc(db,"users",result.user.uid),{
+      username:name,points:0,tests:0,createdAt:Date.now()
+    });
+    msg("Account created successfully.");
+  } catch(e){ msg(e.message); }
+};
+
+window.loginUser = async () => {
+  try {
+    const name = $("username").value.trim();
+    const pass = $("password").value;
+    if(!name || !pass) return msg("Enter username and password.");
+    await signInWithEmailAndPassword(auth,userEmail(name),pass);
+    msg("Login successful.");
+  } catch(e){ msg("Login failed. Check username and password."); }
+};
+
+window.logout = async () => {
+  await signOut(auth);
+  msg("Logged out.");
+};
+
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  if(!user){
+    $("nav").classList.add("hidden");
+    showPage("auth");
+    return;
+  }
+  $("nav").classList.remove("hidden");
+  const snap = await getDoc(doc(db,"users",user.uid));
+  userData = snap.exists() ? snap.data() : {username:"Student",points:0,tests:0};
+  updateProfile();
+  await loadData();
+  showPage("home");
+});
+
+function updateProfile(){
+  $("homePoints").textContent = userData.points || 0;
+  $("homeTests").textContent = userData.tests || 0;
+  $("profileName").textContent = userData.username || "";
+  $("profilePoints").textContent = userData.points || 0;
+  $("profileTests").textContent = userData.tests || 0;
+}
+
+async function loadData(){
+  const [s,c,q] = await Promise.all([
+    getDocs(collection(db,"subjects")),
+    getDocs(collection(db,"chapters")),
+    getDocs(collection(db,"questions"))
+  ]);
+  subjects = s.docs.map(d=>({id:d.id,...d.data()}));
+  chapters = c.docs.map(d=>({id:d.id,...d.data()}));
+  questions = q.docs.map(d=>({id:d.id,...d.data()}));
+  renderSubjects();
+}
+
+function renderSubjects(){
+  $("subjectList").innerHTML = "";
+  $("chapterSubject").innerHTML = "";
+  $("questionSubject").innerHTML = "";
+  subjects.forEach(s=>{
+    const b=document.createElement("button");
+    b.textContent=s.name;
+    b.className="secondary";
+    b.style.margin="4px";
+    b.onclick=()=>selectSubject(s.id);
+    $("subjectList").appendChild(b);
+    ["chapterSubject","questionSubject"].forEach(id=>{
+      const o=document.createElement("option");
+      o.value=s.id;o.textContent=s.name;$(id).appendChild(o);
+    });
+  });
+  renderChapterSelect();
+}
+
+function renderChapterSelect(){
+  const sid=$("questionSubject").value || subjects[0]?.id || "";
+  $("questionChapter").innerHTML="";
+  chapters.filter(c=>c.subjectId===sid).forEach(c=>{
+    const o=document.createElement("option");
+    o.value=c.id;o.textContent=c.name;
+    $("questionChapter").appendChild(o);
+  });
+}
+
+$("questionSubject").addEventListener("change",renderChapterSelect);
+
+window.selectSubject = sid => {
+  selectedSubject=sid;
+  const list=chapters.filter(c=>c.subjectId===sid);
+  $("chapterList").innerHTML="";
+  list.forEach(c=>{
+    const b=document.createElement("button");
+    b.className="secondary";b.style.margin="4px";
+    b.textContent=c.name;b.onclick=()=>selectChapter(c.id);
+    $("chapterList").appendChild(b);
+  });
+  $("questionList").innerHTML="Select a chapter.";
+};
+
+window.selectChapter = cid => {
+  selectedChapter=cid;
+  const list=questions.filter(q=>q.chapterId===cid);
+  $("questionList").innerHTML="";
+  list.forEach(q=>{
+    const d=document.createElement("div");
+    d.className="item";
+    d.innerHTML="<b></b><p></p>";
+    d.querySelector("b").textContent=q.qHindi||q.qEnglish||q.qUrdu||"Question";
+    d.querySelector("p").textContent=q.aHindi||q.aEnglish||q.aUrdu||"";
+    $("questionList").appendChild(d);
+  });
+  if(!list.length) $("questionList").textContent="No questions added yet.";
+};
+
+window.addSubject = async () => {
+  try{
+    const name=$("newSubject").value.trim();
+    if(!name)return msg("Enter subject name.");
+    await addDoc(collection(db,"subjects"),{name,createdAt:Date.now()});
+    $("newSubject").value="";
+    await loadData();
+    msg("Subject saved.");
+  }catch(e){msg(e.message);}
+};
+
+window.addChapter = async () => {
+  try{
+    const name=$("newChapter").value.trim();
+    const subjectId=$("chapterSubject").value;
+    if(!name||!subjectId)return msg("Enter chapter and select subject.");
+    await addDoc(collection(db,"chapters"),{name,subjectId,createdAt:Date.now()});
+    $("newChapter").value="";
+    await loadData();
+    renderChapterSelect();
+    msg("Chapter saved.");
+  }catch(e){msg(e.message);}
+};
+
+window.toggleOptions = () => {
+  $("optionsBox").classList.toggle("hidden",$("qType").value!=="objective");
+};
+
+window.saveQuestion = async () => {
+  try{
+    const subjectId=$("questionSubject").value;
+    const chapterId=$("questionChapter").value;
+    if(!subjectId||!chapterId)return msg("First add and select a subject and chapter.");
+    const data={
+      subjectId,chapterId,
+      qHindi:$("qHindi").value.trim(),aHindi:$("aHindi").value.trim(),
+      qEnglish:$("qEnglish").value.trim(),aEnglish:$("aEnglish").value.trim(),
+      qUrdu:$("qUrdu").value.trim(),aUrdu:$("aUrdu").value.trim(),
+      type:$("qType").value,createdAt:Date.now()
+    };
+    if(!data.qHindi&&!data.qEnglish&&!data.qUrdu)return msg("Enter at least one question.");
+    if(data.type==="objective"){
+      data.options={
+        A:$("optA").value.trim(),B:$("optB").value.trim(),
+        C:$("optC").value.trim(),D:$("optD").value.trim()
+      };
+      data.correct=$("correctOption").value;
+    }
+    await addDoc(collection(db,"questions"),data);
+    ["qHindi","aHindi","qEnglish","aEnglish","qUrdu","aUrdu","optA","optB","optC","optD"].forEach(id=>$(id).value="");
+    await loadData();
+    loadAdminQuestions();
+    msg("Question and answer saved for all students.");
+  }catch(e){msg(e.message);}
+};
+
+window.loadAdminQuestions = () => {
+  $("adminQuestionList").innerHTML="";
+  questions.forEach(q=>{
+    const d=document.createElement("div");
+    d.className="item";
+    const p=document.createElement("p");
+    p.textContent=q.qHindi||q.qEnglish||q.qUrdu||"Question";
+    const del=document.createElement("button");
+    del.className="danger";del.textContent="Delete";
+    del.onclick=()=>deleteQuestion(q.id);
+    d.append(p,del);
+    $("adminQuestionList").appendChild(d);
+  });
+  if(!questions.length)$("adminQuestionList").textContent="No questions yet.";
+};
+
+window.deleteQuestion = async id => {
+  if(!confirm("Delete this question?"))return;
+  try{
+    await deleteDoc(doc(db,"questions",id));
+    await loadData();loadAdminQuestions();
+    msg("Question deleted.");
+  }catch(e){msg(e.message);}
+};
+
+window.searchQuestion = () => {
+  const text=$("searchText").value.trim().toLowerCase();
+  if(!text)return msg("Type a question first.");
+  const words=text.split(/\s+/).filter(w=>w.length>1);
+  let best=null,bestScore=0;
+  questions.forEach(q=>{
+    const all=[q.qHindi,q.qEnglish,q.qUrdu].join(" ").toLowerCase();
+    const score=words.filter(w=>all.includes(w)).length;
+    if(score>bestScore){bestScore=score;best=q;}
+  });
+  const out=$("searchResult");
+  out.innerHTML="";
+  if(!best||bestScore===0){out.textContent="No matching saved answer found. Please try different words.";return;}
+  const qText=document.createElement("p");
+  qText.textContent=best.qHindi||best.qEnglish||best.qUrdu||"";
+  const aText=document.createElement("p");
+  aText.textContent=best.aHindi||best.aEnglish||best.aUrdu||"";
+  out.append(qText,aText);
+};
+
+window.startQuiz = () => {
+  quizQuestions=questions.filter(q=>q.type==="objective"&&q.options);
+  quizIndex=0;
+  if(!quizQuestions.length){$("quizArea").textContent="No objective questions available yet.";return;}
+  showQuizQuestion();
+};
+
+function showQuizQuestion(){
+  const q=quizQuestions[quizIndex];
+  const area=$("quizArea");area.innerHTML="";
+  const title=document.createElement("h3");
+  title.textContent=(quizIndex+1)+". "+(q.qHindi||q.qEnglish||q.qUrdu);
+  area.appendChild(title);
+  ["A","B","C","D"].forEach(letter=>{
+    const b=document.createElement("button");
+    b.className="secondary";b.style.display="block";b.style.width="100%";b.style.margin="6px 0";
+    b.textContent=letter+". "+(q.options[letter]||"");
+    b.onclick=()=>answerQuiz(letter,q);
+    area.appendChild(b);
+  });
+}
+
+async function answerQuiz(answer,q){
+  const area=$("quizArea");
+  if(answer===q.correct){
+    area.insertAdjacentHTML("beforeend","<p style='color:#b8ff68'>Correct answer! +10 points</p>");
+    await updateDoc(doc(db,"users",currentUser.uid),{points:increment(10)});
+  }else{
+    const p=document.createElement("p");p.textContent="Correct option: "+q.correct;area.appendChild(p);
+  }
+  quizIndex++;
+  if(quizIndex<quizQuestions.length){
+    const b=document.createElement("button");b.textContent="Next Question";b.onclick=showQuizQuestion;area.appendChild(b);
+  }else{
+    await updateDoc(doc(db,"users",currentUser.uid),{tests:increment(1)});
+    const p=document.createElement("p");p.textContent="Quiz completed.";area.appendChild(p);
+    const snap=await getDoc(doc(db,"users",currentUser.uid));
+    userData=snap.data();updateProfile();
+  }
+}
+
+window.saveLogo = async () => {
+  try{
+    const file=$("logoFile").files[0];
+    if(!file)return msg("Select an image first.");
+    if(file.size>200000)return msg("Please select an image smaller than 200 KB.");
+    const reader=new FileReader();
+    reader.onload=async()=>{
+      try{
+        await setDoc(doc(db,"settings","app"),{logo:reader.result});
+        $("logo").textContent="";
+        $("logo").style.backgroundImage=`url(${reader.result})`;
+        $("logo").style.backgroundSize="cover";
+        msg("Logo updated.");
+      }catch(e){msg(e.message);}
+    };
+    reader.readAsDataURL(file);
+  }catch(e){msg(e.message);}
+};
+
+async function loadSavedLogo(){
+  try{
+    const s=await getDoc(doc(db,"settings","app"));
+    if(s.exists()&&s.data().logo){
+      $("logo").textContent="";
+      $("logo").style.backgroundImage=`url(${s.data().logo})`;
+      $("logo").style.backgroundSize="cover";
+    }
+  }catch(e){}
+}
+loadSavedLogo();
+</script>
+</body>
+</html>
