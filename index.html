@@ -5,32 +5,49 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PUBLIC PRIME</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#06170f;color:#fff;font-family:Arial,sans-serif}
-header{background:#0d281b;padding:16px;text-align:center;position:sticky;top:0;z-index:5}
-#logo{width:58px;height:58px;border-radius:18px;background:#16c76a;color:#06170f;font-size:25px;font-weight:bold;border:0;cursor:pointer}
-header h2{margin:8px 0 3px}
+body{margin:0;background:#06170f;color:white;font-family:Arial,sans-serif}
+header{background:#0d281b;padding:18px 12px;text-align:center;position:sticky;top:0;z-index:5}
+#logo{width:76px;height:76px;border-radius:20px;background:#16c76a;color:#06170f;font-size:27px;font-weight:bold;border:2px solid #b8ff68;cursor:pointer;overflow:hidden;background-position:center;background-size:cover}
+header h2{margin:9px 0 4px;font-size:25px}
 header small{color:#b8ff68}
-nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#0a2117}
-nav button{white-space:nowrap}
-button{border:0;border-radius:9px;padding:11px 14px;background:#16c76a;color:#04150c;font-weight:bold;cursor:pointer}
+nav{display:flex;gap:8px;overflow-x:auto;padding:11px;background:#0a2117}
+nav button{white-space:nowrap;flex-shrink:0}
+button{border:0;border-radius:10px;padding:12px 15px;background:#16c76a;color:#04150c;font-weight:bold;cursor:pointer}
 button.secondary{background:#17432e;color:white}
 button.danger{background:#b83232;color:white}
-input,textarea,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #28543d;border-radius:9px;background:#0b2419;color:white;font-size:15px}
+input,textarea,select{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #28543d;border-radius:10px;background:#0b2419;color:white;font-size:15px}
 textarea{min-height:90px;resize:vertical}
-label{color:#b8ff68;font-size:13px}
-main{max-width:850px;margin:auto;padding:14px}
-.card{background:#0d281b;border:1px solid #1d4931;border-radius:14px;padding:15px;margin:12px 0}
+label{color:#b8ff68;font-size:14px}
+main{max-width:850px;margin:auto;padding:13px}
+.card{background:#0d281b;border:1px solid #1d4931;border-radius:16px;padding:16px;margin:13px 0}
 h3{color:#b8ff68;margin-top:5px}
 .hidden{display:none!important}
 .muted{color:#a9c4b3;font-size:13px}
-.item{padding:12px;background:#123b26;border-radius:10px;margin:8px 0}
-.row{display:flex;gap:8px;flex-wrap:wrap}
+.item{padding:13px;background:#123b26;border-radius:12px;margin:9px 0}
+.row{display:flex;gap:9px;flex-wrap:wrap}
 .row>*{flex:1}
-#message{padding:10px;color:#b8ff68}
+#message{padding:10px;color:#b8ff68;overflow-wrap:anywhere}
+.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.subject-card{background:#123b26;border:1px solid #28543d;border-radius:14px;padding:10px;text-align:center;cursor:pointer;min-width:0}
+.subject-card img{width:100%;height:125px;object-fit:cover;border-radius:9px;background:#0b2419}
+.book-cover{height:125px;border-radius:9px;background:linear-gradient(140deg,#164e32,#0b2419);display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:38px;border:1px solid #4b805e}
+.book-cover small{font-size:12px;color:#b8ff68;margin-top:8px}
+.chapter-card{display:flex;align-items:center;gap:12px;background:#123b26;padding:12px;border-radius:12px;margin:9px 0;cursor:pointer}
+.chapter-icon{width:54px;height:60px;border-radius:8px;background:#174b30;display:flex;align-items:center;justify-content:center;font-size:27px;flex-shrink:0}
+.question-card{background:#123b26;padding:14px;border-radius:12px;margin:10px 0}
+.question-icon{font-size:22px;margin-right:8px}
+.small{font-size:12px;color:#b8cbbd}
+hr{border:0;border-top:1px solid #28543d;margin:20px 0}
+#pinBox{position:fixed;inset:0;background:#000d;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
+#pinBox .card{width:100%;max-width:350px}
+.cover-preview{max-width:100%;max-height:120px;object-fit:cover;border-radius:10px}
+@media(min-width:600px){.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -40,11 +57,11 @@ h3{color:#b8ff68;margin-top:5px}
 </header>
 
 <nav id="nav" class="hidden">
-  <button onclick="showPage('home')">Home</button>
-  <button onclick="showPage('subjects')">Subjects</button>
-  <button onclick="showPage('ask')">Ask Question</button>
-  <button onclick="showPage('quiz')">Quiz</button>
-  <button onclick="showPage('profile')">Profile</button>
+  <button onclick="showPage('home')">🏠 Home</button>
+  <button onclick="showPage('subjects')">📚 Subjects</button>
+  <button onclick="showPage('ask')">❓ Ask Question</button>
+  <button onclick="showPage('quiz')">📝 Quiz</button>
+  <button onclick="showPage('profile')">👤 Profile</button>
   <button class="secondary" onclick="logout()">Logout</button>
 </nav>
 
@@ -54,15 +71,16 @@ h3{color:#b8ff68;margin-top:5px}
 <section id="authPage">
   <div class="card">
     <h3>Welcome to PUBLIC PRIME</h3>
-    <div class="muted">Create your account or login.</div>
+    <p class="muted">Create your account or login.</p>
     <label>Username</label>
-    <input id="username" placeholder="Enter username">
+    <input id="username" placeholder="Enter username" maxlength="20">
     <label>Password</label>
     <input id="password" type="password" placeholder="At least 6 characters">
     <div class="row">
       <button onclick="registerUser()">Create Account</button>
       <button class="secondary" onclick="loginUser()">Login</button>
     </div>
+    <p class="small">Username: 3–20 English letters, numbers or underscore.</p>
   </div>
 </section>
 
@@ -74,32 +92,37 @@ h3{color:#b8ff68;margin-top:5px}
     <button onclick="showPage('subjects')">Explore Subjects</button>
   </div>
   <div class="card">
-    <h3>Your Learning Progress</h3>
+    <h3>📊 Your Learning Progress</h3>
     <p>Points: <b id="homePoints">0</b></p>
     <p>Tests Completed: <b id="homeTests">0</b></p>
+  </div>
+  <div class="card">
+    <h3>📚 Start Learning</h3>
+    <p class="muted">Choose a subject and start your studies.</p>
+    <button onclick="showPage('subjects')">View All Subjects</button>
   </div>
 </section>
 
 <section id="subjectsPage" class="hidden">
   <div class="card">
-    <h3>All Subjects</h3>
-    <div id="subjectList">Loading subjects...</div>
+    <h3>📚 All Subjects</h3>
+    <div id="subjectList" class="subject-grid">Loading subjects...</div>
   </div>
   <div class="card">
-    <h3>Chapters</h3>
+    <h3>📖 Chapters</h3>
     <div id="chapterList">Select a subject.</div>
   </div>
   <div class="card">
-    <h3>Questions & Answers</h3>
+    <h3>❓ Questions & Answers</h3>
     <div id="questionList">Select a chapter.</div>
   </div>
 </section>
 
 <section id="askPage" class="hidden">
   <div class="card">
-    <h3>Ask a Question</h3>
+    <h3>❓ Ask a Question</h3>
     <p class="muted">Search the saved question bank. This feature does not generate new AI answers.</p>
-    <textarea id="searchText" placeholder="Type your question in Hindi, English or Urdu"></textarea>
+    <textarea id="searchText" placeholder="Type in Hindi, English or Urdu"></textarea>
     <button onclick="searchQuestion()">Search Answer</button>
     <div id="searchResult"></div>
   </div>
@@ -107,7 +130,7 @@ h3{color:#b8ff68;margin-top:5px}
 
 <section id="quizPage" class="hidden">
   <div class="card">
-    <h3>Practice Quiz</h3>
+    <h3>📝 Practice Quiz</h3>
     <button onclick="startQuiz()">Start Quiz</button>
     <div id="quizArea"></div>
   </div>
@@ -115,7 +138,7 @@ h3{color:#b8ff68;margin-top:5px}
 
 <section id="profilePage" class="hidden">
   <div class="card">
-    <h3>My Profile</h3>
+    <h3>👤 My Profile</h3>
     <p>Username: <b id="profileName"></b></p>
     <p>Points: <b id="profilePoints">0</b></p>
     <p>Tests Completed: <b id="profileTests">0</b></p>
@@ -124,21 +147,36 @@ h3{color:#b8ff68;margin-top:5px}
 
 <section id="adminPage" class="hidden">
   <div class="card">
-    <h2>Admin Dashboard</h2>
-    <p class="muted">Only your authorized Admin account can save or change shared content.</p>
+    <h2>⚙️ Admin Dashboard</h2>
+    <p class="muted">Manage subjects, chapters, questions and app logo.</p>
 
-    <h3>Add Subject</h3>
-    <input id="newSubject" placeholder="Subject name (e.g. Mathematics)">
+    <h3>🖼️ Change Your Profile Logo</h3>
+    <p class="muted">Upload your photo. It will appear at the top of the app.</p>
+    <input id="logoFile" type="file" accept="image/*">
+    <button onclick="saveLogo()">Upload My Photo</button>
+    <div id="logoPreview"></div>
+
+    <hr>
+
+    <h3>📚 Add Subject</h3>
+    <label>Subject Name</label>
+    <input id="newSubject" placeholder="e.g. Mathematics">
+    <label>Subject Book Photo (Optional)</label>
+    <input id="subjectFile" type="file" accept="image/*">
     <button onclick="addSubject()">Save Subject</button>
 
     <hr>
-    <h3>Add Chapter</h3>
+
+    <h3>📖 Add Chapter</h3>
+    <label>Select Subject</label>
     <select id="chapterSubject"></select>
-    <input id="newChapter" placeholder="Chapter name">
+    <label>Chapter Name</label>
+    <input id="newChapter" placeholder="Enter chapter name">
     <button onclick="addChapter()">Save Chapter</button>
 
     <hr>
-    <h3>Add Question & Answer</h3>
+
+    <h3>❓ Add Question & Answer</h3>
     <label>Subject</label>
     <select id="questionSubject"></select>
     <label>Chapter</label>
@@ -172,29 +210,25 @@ h3{color:#b8ff68;margin-top:5px}
       <label>Option D</label><input id="optD">
       <label>Correct Option</label>
       <select id="correctOption">
-        <option value="A">A</option><option value="B">B</option>
-        <option value="C">C</option><option value="D">D</option>
+        <option value="A">A</option>
+        <option value="B">B</option>
+        <option value="C">C</option>
+        <option value="D">D</option>
       </select>
     </div>
     <button onclick="saveQuestion()">Save Question</button>
 
     <hr>
-    <h3>Manage Saved Questions</h3>
+    <h3>🗂️ Manage Saved Questions</h3>
     <div id="adminQuestionList">Loading...</div>
-
-    <hr>
-    <h3>Change App Logo</h3>
-    <input id="logoFile" type="file" accept="image/*">
-    <button onclick="saveLogo()">Save Logo</button>
   </div>
 </section>
 
 </main>
 
-<!-- PIN WINDOW -->
-<div id="pinBox" class="hidden" style="position:fixed;inset:0;background:#000d;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px">
-  <div class="card" style="width:100%;max-width:350px">
-    <h3>Admin Verification</h3>
+<div id="pinBox" class="hidden">
+  <div class="card">
+    <h3>🔐 Admin Verification</h3>
     <p>Enter Admin PIN</p>
     <input id="adminPin" type="password" inputmode="numeric" placeholder="Enter PIN">
     <div class="row">
@@ -206,16 +240,18 @@ h3{color:#b8ff68;margin-top:5px}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
 import {
-  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-  onAuthStateChanged, signOut
+  getAuth, createUserWithEmailAndPassword,
+  signInWithEmailAndPassword, onAuthStateChanged, signOut
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
 import {
   getFirestore, doc, setDoc, getDoc, addDoc, collection,
-  getDocs, deleteDoc, updateDoc, increment, query, where
+  getDocs, deleteDoc, updateDoc, increment
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-/* 1. अपनी Firebase जानकारी यहाँ भरें */
+/* FIREBASE CONFIG - YOUR PROVIDED CONFIG */
 const firebaseConfig = {
   apiKey: "AIzaSyB6c-l2qJxiOu3MMwq2qJNcGU4oP2eGXRo",
   authDomain: "public-prime-edb7b.firebaseapp.com",
@@ -225,12 +261,11 @@ const firebaseConfig = {
   appId: "1:241839441063:web:e690df791e4dce6a8bc782",
   measurementId: "G-LMKKN5EX6Z"
 };
-  
 
-/* 2. Admin PIN */
+/* ADMIN PIN */
 const ADMIN_PIN = "482916";
 
-/* 3. अपने Admin खाते का UID यहाँ डालें */
+/* IMPORTANT: Put your own Firebase Authentication UID here */
 const ADMIN_UID = "PASTE_YOUR_ADMIN_UID_HERE";
 
 const app = initializeApp(firebaseConfig);
@@ -242,31 +277,57 @@ let userData = {};
 let subjects = [];
 let chapters = [];
 let questions = [];
-let selectedSubject = "";
-let selectedChapter = "";
 let quizQuestions = [];
 let quizIndex = 0;
+let selectedSubject = "";
+let selectedChapter = "";
 
 const $ = id => document.getElementById(id);
 const msg = text => $("message").textContent = text;
+
 const norm = s => s.trim().toLowerCase().replace(/[^a-z0-9_]/g,"");
 const userEmail = name => norm(name) + "@publicprime.app";
 
+/* IMAGE COMPRESSOR */
+function compressImage(file,maxWidth,maxHeight){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error("Could not read image."));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(new Error("Invalid image."));
+      img.onload=()=>{
+        const canvas=document.createElement("canvas");
+        const scale=Math.min(maxWidth/img.width,maxHeight/img.height,1);
+        canvas.width=Math.round(img.width*scale);
+        canvas.height=Math.round(img.height*scale);
+        const ctx=canvas.getContext("2d");
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL("image/jpeg",0.72));
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* LOGO: THREE TAPS TO OPEN PIN */
 window.logoTap = () => {
-  window.tapCount = (window.tapCount || 0) + 1;
+  window.tapCount=(window.tapCount||0)+1;
   clearTimeout(window.tapTimer);
-  window.tapTimer = setTimeout(() => window.tapCount = 0, 900);
-  if(window.tapCount >= 3){
-    window.tapCount = 0;
-    $("adminPin").value = "";
+  window.tapTimer=setTimeout(()=>window.tapCount=0,1000);
+
+  if(window.tapCount>=3){
+    window.tapCount=0;
+    $("adminPin").value="";
     $("pinBox").classList.remove("hidden");
   }
 };
 
-window.closePin = () => $("pinBox").classList.add("hidden");
+window.closePin=()=> $("pinBox").classList.add("hidden");
 
-window.verifyPin = () => {
-  if($("adminPin").value !== ADMIN_PIN){
+window.verifyPin=()=>{
+  if($("adminPin").value!==ADMIN_PIN){
     msg("Incorrect PIN.");
     return;
   }
@@ -275,7 +336,7 @@ window.verifyPin = () => {
     closePin();
     return;
   }
-  if(currentUser.uid !== ADMIN_UID){
+  if(currentUser.uid!==ADMIN_UID){
     msg("This account is not authorized as Admin.");
     closePin();
     return;
@@ -286,253 +347,460 @@ window.verifyPin = () => {
   msg("Admin Dashboard opened.");
 };
 
-window.showPage = page => {
-  ["auth","home","subjects","ask","quiz","profile","admin"].forEach(p =>
-    $(p+"Page").classList.add("hidden")
-  );
+/* PAGE NAVIGATION */
+window.showPage=page=>{
+  ["auth","home","subjects","ask","quiz","profile","admin"].forEach(p=>{
+    $(p+"Page").classList.add("hidden");
+  });
   $(page+"Page").classList.remove("hidden");
 };
 
-window.registerUser = async () => {
-  try {
-    const name = $("username").value.trim();
-    const pass = $("password").value;
-    if(!/^[a-zA-Z0-9_]{3,20}$/.test(name)) return msg("Username: 3-20 letters, numbers or underscore.");
-    if(pass.length < 6) return msg("Password must be at least 6 characters.");
-    const result = await createUserWithEmailAndPassword(auth,userEmail(name),pass);
+/* REGISTER */
+window.registerUser=async()=>{
+  try{
+    const name=$("username").value.trim();
+    const pass=$("password").value;
+
+    if(!/^[a-zA-Z0-9_]{3,20}$/.test(name)){
+      return msg("Username must be 3-20 English letters, numbers or underscore.");
+    }
+    if(pass.length<6)return msg("Password must be at least 6 characters.");
+
+    const result=await createUserWithEmailAndPassword(auth,userEmail(name),pass);
+
     await setDoc(doc(db,"users",result.user.uid),{
-      username:name,points:0,tests:0,createdAt:Date.now()
+      username:name,
+      points:0,
+      tests:0,
+      createdAt:Date.now()
     });
+
     msg("Account created successfully.");
-  } catch(e){ msg(e.message); }
+  }catch(e){
+    if(e.code==="auth/email-already-in-use"){
+      msg("This username is already registered. Please use Login.");
+    }else{
+      msg("Registration error: "+e.message);
+    }
+  }
 };
 
-window.loginUser = async () => {
-  try {
-    const name = $("username").value.trim();
-    const pass = $("password").value;
-    if(!name || !pass) return msg("Enter username and password.");
+/* LOGIN */
+window.loginUser=async()=>{
+  try{
+    const name=$("username").value.trim();
+    const pass=$("password").value;
+
+    if(!name||!pass)return msg("Enter username and password.");
+
     await signInWithEmailAndPassword(auth,userEmail(name),pass);
     msg("Login successful.");
-  } catch(e){ msg("Login failed. Check username and password."); }
+  }catch(e){
+    msg("Login failed. Check your username and password.");
+  }
 };
 
-window.logout = async () => {
+window.logout=async()=>{
   await signOut(auth);
   msg("Logged out.");
 };
 
-onAuthStateChanged(auth, async user => {
-  currentUser = user;
+/* AUTH STATE */
+onAuthStateChanged(auth,async user=>{
+  currentUser=user;
+
   if(!user){
     $("nav").classList.add("hidden");
     showPage("auth");
     return;
   }
+
   $("nav").classList.remove("hidden");
-  const snap = await getDoc(doc(db,"users",user.uid));
-  userData = snap.exists() ? snap.data() : {username:"Student",points:0,tests:0};
-  updateProfile();
-  await loadData();
-  showPage("home");
+
+  try{
+    const snap=await getDoc(doc(db,"users",user.uid));
+
+    if(!snap.exists()){
+      await setDoc(doc(db,"users",user.uid),{
+        username:$("username").value.trim()||"Student",
+        points:0,
+        tests:0,
+        createdAt:Date.now()
+      });
+      userData={username:"Student",points:0,tests:0};
+    }else{
+      userData=snap.data();
+    }
+
+    updateProfile();
+    await loadData();
+    await loadSavedLogo();
+    showPage("home");
+  }catch(e){
+    msg("Database error: "+e.message);
+  }
 });
 
 function updateProfile(){
-  $("homePoints").textContent = userData.points || 0;
-  $("homeTests").textContent = userData.tests || 0;
-  $("profileName").textContent = userData.username || "";
-  $("profilePoints").textContent = userData.points || 0;
-  $("profileTests").textContent = userData.tests || 0;
+  $("homePoints").textContent=userData.points||0;
+  $("homeTests").textContent=userData.tests||0;
+  $("profileName").textContent=userData.username||"";
+  $("profilePoints").textContent=userData.points||0;
+  $("profileTests").textContent=userData.tests||0;
 }
 
+/* LOAD FIRESTORE DATA */
 async function loadData(){
-  const [s,c,q] = await Promise.all([
+  const [s,c,q]=await Promise.all([
     getDocs(collection(db,"subjects")),
     getDocs(collection(db,"chapters")),
     getDocs(collection(db,"questions"))
   ]);
-  subjects = s.docs.map(d=>({id:d.id,...d.data()}));
-  chapters = c.docs.map(d=>({id:d.id,...d.data()}));
-  questions = q.docs.map(d=>({id:d.id,...d.data()}));
+
+  subjects=s.docs.map(d=>({id:d.id,...d.data()}));
+  chapters=c.docs.map(d=>({id:d.id,...d.data()}));
+  questions=q.docs.map(d=>({id:d.id,...d.data()}));
+
   renderSubjects();
 }
 
+/* SUBJECT BOOK CARDS */
 function renderSubjects(){
-  $("subjectList").innerHTML = "";
-  $("chapterSubject").innerHTML = "";
-  $("questionSubject").innerHTML = "";
+  $("subjectList").innerHTML="";
+  $("chapterSubject").innerHTML="";
+  $("questionSubject").innerHTML="";
+
+  if(!subjects.length){
+    $("subjectList").textContent="No subjects added yet.";
+  }
+
   subjects.forEach(s=>{
-    const b=document.createElement("button");
-    b.textContent=s.name;
-    b.className="secondary";
-    b.style.margin="4px";
-    b.onclick=()=>selectSubject(s.id);
-    $("subjectList").appendChild(b);
+    const card=document.createElement("div");
+    card.className="subject-card";
+
+    if(s.image){
+      const img=document.createElement("img");
+      img.src=s.image;
+      img.alt=s.name+" book";
+      card.appendChild(img);
+    }else{
+      const cover=document.createElement("div");
+      cover.className="book-cover";
+      const icon=document.createElement("span");
+      icon.textContent="📘";
+      const name=document.createElement("small");
+      name.textContent=s.name;
+      cover.append(icon,name);
+      card.appendChild(cover);
+    }
+
+    const title=document.createElement("b");
+    title.textContent=s.name;
+    title.style.display="block";
+    title.style.padding="9px 2px 3px";
+    card.appendChild(title);
+    card.onclick=()=>selectSubject(s.id);
+    $("subjectList").appendChild(card);
+
     ["chapterSubject","questionSubject"].forEach(id=>{
       const o=document.createElement("option");
-      o.value=s.id;o.textContent=s.name;$(id).appendChild(o);
+      o.value=s.id;
+      o.textContent=s.name;
+      $(id).appendChild(o);
     });
   });
+
   renderChapterSelect();
 }
 
 function renderChapterSelect(){
-  const sid=$("questionSubject").value || subjects[0]?.id || "";
+  const sid=$("questionSubject").value||subjects[0]?.id||"";
   $("questionChapter").innerHTML="";
+
   chapters.filter(c=>c.subjectId===sid).forEach(c=>{
     const o=document.createElement("option");
-    o.value=c.id;o.textContent=c.name;
+    o.value=c.id;
+    o.textContent=c.name;
     $("questionChapter").appendChild(o);
   });
 }
 
 $("questionSubject").addEventListener("change",renderChapterSelect);
 
-window.selectSubject = sid => {
+/* SHOW CHAPTERS */
+window.selectSubject=sid=>{
   selectedSubject=sid;
   const list=chapters.filter(c=>c.subjectId===sid);
   $("chapterList").innerHTML="";
+
+  if(!list.length){
+    $("chapterList").textContent="No chapters added yet.";
+  }
+
   list.forEach(c=>{
-    const b=document.createElement("button");
-    b.className="secondary";b.style.margin="4px";
-    b.textContent=c.name;b.onclick=()=>selectChapter(c.id);
-    $("chapterList").appendChild(b);
+    const card=document.createElement("div");
+    card.className="chapter-card";
+
+    const icon=document.createElement("div");
+    icon.className="chapter-icon";
+    icon.textContent="📖";
+
+    const title=document.createElement("b");
+    title.textContent=c.name;
+
+    card.append(icon,title);
+    card.onclick=()=>selectChapter(c.id);
+    $("chapterList").appendChild(card);
   });
-  $("questionList").innerHTML="Select a chapter.";
+
+  $("questionList").textContent="Select a chapter.";
 };
 
-window.selectChapter = cid => {
+/* SHOW QUESTIONS */
+window.selectChapter=cid=>{
   selectedChapter=cid;
   const list=questions.filter(q=>q.chapterId===cid);
   $("questionList").innerHTML="";
+
+  if(!list.length){
+    $("questionList").textContent="No questions added yet.";
+    return;
+  }
+
   list.forEach(q=>{
-    const d=document.createElement("div");
-    d.className="item";
-    d.innerHTML="<b></b><p></p>";
-    d.querySelector("b").textContent=q.qHindi||q.qEnglish||q.qUrdu||"Question";
-    d.querySelector("p").textContent=q.aHindi||q.aEnglish||q.aUrdu||"";
-    $("questionList").appendChild(d);
+    const card=document.createElement("div");
+    card.className="question-card";
+
+    const title=document.createElement("h3");
+    title.textContent="📘 "+(q.qHindi||q.qEnglish||q.qUrdu||"Question");
+
+    const answer=document.createElement("p");
+    answer.textContent=q.aHindi||q.aEnglish||q.aUrdu||"Answer not added.";
+
+    card.append(title,answer);
+    $("questionList").appendChild(card);
   });
-  if(!list.length) $("questionList").textContent="No questions added yet.";
 };
 
-window.addSubject = async () => {
+/* ADD SUBJECT WITH OPTIONAL PHOTO */
+window.addSubject=async()=>{
   try{
     const name=$("newSubject").value.trim();
+    const file=$("subjectFile").files[0];
+
     if(!name)return msg("Enter subject name.");
-    await addDoc(collection(db,"subjects"),{name,createdAt:Date.now()});
+
+    let image="";
+    if(file){
+      if(!file.type.startsWith("image/"))return msg("Choose an image file.");
+      image=await compressImage(file,400,400);
+    }
+
+    await addDoc(collection(db,"subjects"),{
+      name,
+      image,
+      createdAt:Date.now()
+    });
+
     $("newSubject").value="";
+    $("subjectFile").value="";
     await loadData();
-    msg("Subject saved.");
-  }catch(e){msg(e.message);}
+    msg("Subject saved successfully.");
+  }catch(e){
+    msg("Subject error: "+e.message);
+  }
 };
 
-window.addChapter = async () => {
+/* ADD CHAPTER */
+window.addChapter=async()=>{
   try{
     const name=$("newChapter").value.trim();
     const subjectId=$("chapterSubject").value;
+
     if(!name||!subjectId)return msg("Enter chapter and select subject.");
-    await addDoc(collection(db,"chapters"),{name,subjectId,createdAt:Date.now()});
+
+    await addDoc(collection(db,"chapters"),{
+      name,subjectId,createdAt:Date.now()
+    });
+
     $("newChapter").value="";
     await loadData();
     renderChapterSelect();
     msg("Chapter saved.");
-  }catch(e){msg(e.message);}
+  }catch(e){
+    msg("Chapter error: "+e.message);
+  }
 };
 
-window.toggleOptions = () => {
+/* QUESTION TYPE */
+window.toggleOptions=()=>{
   $("optionsBox").classList.toggle("hidden",$("qType").value!=="objective");
 };
 
-window.saveQuestion = async () => {
+/* ADD QUESTION */
+window.saveQuestion=async()=>{
   try{
     const subjectId=$("questionSubject").value;
     const chapterId=$("questionChapter").value;
-    if(!subjectId||!chapterId)return msg("First add and select a subject and chapter.");
+
+    if(!subjectId||!chapterId){
+      return msg("First add and select a subject and chapter.");
+    }
+
     const data={
-      subjectId,chapterId,
-      qHindi:$("qHindi").value.trim(),aHindi:$("aHindi").value.trim(),
-      qEnglish:$("qEnglish").value.trim(),aEnglish:$("aEnglish").value.trim(),
-      qUrdu:$("qUrdu").value.trim(),aUrdu:$("aUrdu").value.trim(),
-      type:$("qType").value,createdAt:Date.now()
+      subjectId,
+      chapterId,
+      qHindi:$("qHindi").value.trim(),
+      aHindi:$("aHindi").value.trim(),
+      qEnglish:$("qEnglish").value.trim(),
+      aEnglish:$("aEnglish").value.trim(),
+      qUrdu:$("qUrdu").value.trim(),
+      aUrdu:$("aUrdu").value.trim(),
+      type:$("qType").value,
+      createdAt:Date.now()
     };
-    if(!data.qHindi&&!data.qEnglish&&!data.qUrdu)return msg("Enter at least one question.");
+
+    if(!data.qHindi&&!data.qEnglish&&!data.qUrdu){
+      return msg("Enter at least one question.");
+    }
+
     if(data.type==="objective"){
       data.options={
-        A:$("optA").value.trim(),B:$("optB").value.trim(),
-        C:$("optC").value.trim(),D:$("optD").value.trim()
+        A:$("optA").value.trim(),
+        B:$("optB").value.trim(),
+        C:$("optC").value.trim(),
+        D:$("optD").value.trim()
       };
       data.correct=$("correctOption").value;
+
+      if(Object.values(data.options).some(v=>!v)){
+        return msg("Fill all four options.");
+      }
     }
+
     await addDoc(collection(db,"questions"),data);
-    ["qHindi","aHindi","qEnglish","aEnglish","qUrdu","aUrdu","optA","optB","optC","optD"].forEach(id=>$(id).value="");
+
+    ["qHindi","aHindi","qEnglish","aEnglish","qUrdu","aUrdu","optA","optB","optC","optD"].forEach(id=>{
+      $(id).value="";
+    });
+
     await loadData();
     loadAdminQuestions();
     msg("Question and answer saved for all students.");
-  }catch(e){msg(e.message);}
+  }catch(e){
+    msg("Question error: "+e.message);
+  }
 };
 
-window.loadAdminQuestions = () => {
+/* ADMIN QUESTION LIST */
+window.loadAdminQuestions=()=>{
   $("adminQuestionList").innerHTML="";
+
   questions.forEach(q=>{
-    const d=document.createElement("div");
-    d.className="item";
+    const card=document.createElement("div");
+    card.className="item";
+
     const p=document.createElement("p");
-    p.textContent=q.qHindi||q.qEnglish||q.qUrdu||"Question";
+    p.textContent="❓ "+(q.qHindi||q.qEnglish||q.qUrdu||"Question");
+
     const del=document.createElement("button");
-    del.className="danger";del.textContent="Delete";
+    del.className="danger";
+    del.textContent="Delete";
     del.onclick=()=>deleteQuestion(q.id);
-    d.append(p,del);
-    $("adminQuestionList").appendChild(d);
+
+    card.append(p,del);
+    $("adminQuestionList").appendChild(card);
   });
-  if(!questions.length)$("adminQuestionList").textContent="No questions yet.";
+
+  if(!questions.length){
+    $("adminQuestionList").textContent="No questions added yet.";
+  }
 };
 
-window.deleteQuestion = async id => {
+window.deleteQuestion=async id=>{
   if(!confirm("Delete this question?"))return;
+
   try{
     await deleteDoc(doc(db,"questions",id));
-    await loadData();loadAdminQuestions();
+    await loadData();
+    loadAdminQuestions();
     msg("Question deleted.");
-  }catch(e){msg(e.message);}
+  }catch(e){
+    msg("Delete error: "+e.message);
+  }
 };
 
-window.searchQuestion = () => {
+/* SEARCH SAVED ANSWERS */
+window.searchQuestion=()=>{
   const text=$("searchText").value.trim().toLowerCase();
   if(!text)return msg("Type a question first.");
+
   const words=text.split(/\s+/).filter(w=>w.length>1);
   let best=null,bestScore=0;
+
   questions.forEach(q=>{
     const all=[q.qHindi,q.qEnglish,q.qUrdu].join(" ").toLowerCase();
     const score=words.filter(w=>all.includes(w)).length;
-    if(score>bestScore){bestScore=score;best=q;}
+    if(score>bestScore){
+      bestScore=score;
+      best=q;
+    }
   });
+
   const out=$("searchResult");
   out.innerHTML="";
-  if(!best||bestScore===0){out.textContent="No matching saved answer found. Please try different words.";return;}
-  const qText=document.createElement("p");
-  qText.textContent=best.qHindi||best.qEnglish||best.qUrdu||"";
-  const aText=document.createElement("p");
-  aText.textContent=best.aHindi||best.aEnglish||best.aUrdu||"";
-  out.append(qText,aText);
+
+  if(!best||bestScore===0){
+    out.textContent="No matching saved answer found. Try different words.";
+    return;
+  }
+
+  let qText="",aText="";
+  if(/[\u0600-\u06FF]/.test(text)){
+    qText=best.qUrdu||best.qHindi||best.qEnglish;
+    aText=best.aUrdu||best.aHindi||best.aEnglish;
+  }else if(/[\u0900-\u097F]/.test(text)){
+    qText=best.qHindi||best.qEnglish||best.qUrdu;
+    aText=best.aHindi||best.aEnglish||best.aUrdu;
+  }else{
+    qText=best.qEnglish||best.qHindi||best.qUrdu;
+    aText=best.aEnglish||best.aHindi||best.aUrdu;
+  }
+
+  const title=document.createElement("h3");
+  title.textContent="Question: "+qText;
+  const answer=document.createElement("p");
+  answer.textContent="Answer: "+aText;
+  out.append(title,answer);
 };
 
-window.startQuiz = () => {
+/* QUIZ */
+window.startQuiz=()=>{
   quizQuestions=questions.filter(q=>q.type==="objective"&&q.options);
   quizIndex=0;
-  if(!quizQuestions.length){$("quizArea").textContent="No objective questions available yet.";return;}
+
+  if(!quizQuestions.length){
+    $("quizArea").textContent="No objective questions available yet.";
+    return;
+  }
   showQuizQuestion();
 };
 
 function showQuizQuestion(){
   const q=quizQuestions[quizIndex];
-  const area=$("quizArea");area.innerHTML="";
+  const area=$("quizArea");
+  area.innerHTML="";
+
   const title=document.createElement("h3");
   title.textContent=(quizIndex+1)+". "+(q.qHindi||q.qEnglish||q.qUrdu);
   area.appendChild(title);
+
   ["A","B","C","D"].forEach(letter=>{
     const b=document.createElement("button");
-    b.className="secondary";b.style.display="block";b.style.width="100%";b.style.margin="6px 0";
+    b.className="secondary";
+    b.style.display="block";
+    b.style.width="100%";
+    b.style.margin="6px 0";
     b.textContent=letter+". "+(q.options[letter]||"");
     b.onclick=()=>answerQuiz(letter,q);
     area.appendChild(b);
@@ -541,53 +809,85 @@ function showQuizQuestion(){
 
 async function answerQuiz(answer,q){
   const area=$("quizArea");
+
   if(answer===q.correct){
-    area.insertAdjacentHTML("beforeend","<p style='color:#b8ff68'>Correct answer! +10 points</p>");
-    await updateDoc(doc(db,"users",currentUser.uid),{points:increment(10)});
+    const p=document.createElement("p");
+    p.style.color="#b8ff68";
+    p.textContent="Correct answer! +10 points";
+    area.appendChild(p);
+
+    await updateDoc(doc(db,"users",currentUser.uid),{
+      points:increment(10)
+    });
   }else{
-    const p=document.createElement("p");p.textContent="Correct option: "+q.correct;area.appendChild(p);
+    const p=document.createElement("p");
+    p.textContent="Correct option: "+q.correct;
+    area.appendChild(p);
   }
+
   quizIndex++;
+
   if(quizIndex<quizQuestions.length){
-    const b=document.createElement("button");b.textContent="Next Question";b.onclick=showQuizQuestion;area.appendChild(b);
+    const b=document.createElement("button");
+    b.textContent="Next Question";
+    b.onclick=showQuizQuestion;
+    area.appendChild(b);
   }else{
-    await updateDoc(doc(db,"users",currentUser.uid),{tests:increment(1)});
-    const p=document.createElement("p");p.textContent="Quiz completed.";area.appendChild(p);
+    await updateDoc(doc(db,"users",currentUser.uid),{
+      tests:increment(1)
+    });
+
+    const p=document.createElement("p");
+    p.textContent="Quiz completed.";
+    area.appendChild(p);
+
     const snap=await getDoc(doc(db,"users",currentUser.uid));
-    userData=snap.data();updateProfile();
+    userData=snap.data();
+    updateProfile();
   }
 }
 
-window.saveLogo = async () => {
+/* UPLOAD YOUR PHOTO AS APP LOGO */
+window.saveLogo=async()=>{
   try{
     const file=$("logoFile").files[0];
-    if(!file)return msg("Select an image first.");
-    if(file.size>200000)return msg("Please select an image smaller than 200 KB.");
-    const reader=new FileReader();
-    reader.onload=async()=>{
-      try{
-        await setDoc(doc(db,"settings","app"),{logo:reader.result});
-        $("logo").textContent="";
-        $("logo").style.backgroundImage=`url(${reader.result})`;
-        $("logo").style.backgroundSize="cover";
-        msg("Logo updated.");
-      }catch(e){msg(e.message);}
-    };
-    reader.readAsDataURL(file);
-  }catch(e){msg(e.message);}
+    if(!file)return msg("Select your photo first.");
+    if(!file.type.startsWith("image/"))return msg("Select an image.");
+
+    const image=await compressImage(file,400,400);
+
+    await setDoc(doc(db,"settings","app"),{
+      logo:image
+    },{merge:true});
+
+    applyLogo(image);
+    $("logoFile").value="";
+    msg("Your photo has been saved as the app logo.");
+  }catch(e){
+    msg("Logo error: "+e.message);
+  }
 };
+
+function applyLogo(image){
+  $("logo").textContent="";
+  $("logo").style.backgroundImage=`url("${image}")`;
+  $("logo").style.backgroundSize="cover";
+  $("logo").style.backgroundPosition="center";
+}
 
 async function loadSavedLogo(){
   try{
     const s=await getDoc(doc(db,"settings","app"));
     if(s.exists()&&s.data().logo){
-      $("logo").textContent="";
-      $("logo").style.backgroundImage=`url(${s.data().logo})`;
-      $("logo").style.backgroundSize="cover";
+      applyLogo(s.data().logo);
     }
-  }catch(e){}
+  }catch(e){
+    msg("Could not load logo: "+e.message);
+  }
 }
+
 loadSavedLogo();
+
 </script>
 </body>
 </html>
